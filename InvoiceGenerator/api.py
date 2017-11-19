@@ -27,6 +27,8 @@ class Address(UnicodeProperty):
     :param address: line of the address with street and house number
     :param city: city or part of the city
     :param zip_code: zip code (PSČ in Czech)
+    :param region: region in country
+    :param country: Human readable country
     :param phone:
     :param email:
     :param bank_name:
@@ -39,17 +41,19 @@ class Address(UnicodeProperty):
     """
     _attrs = ('summary', 'address', 'city', 'zip_code', 'phone', 'email',
               'bank_name', 'bank_account', 'bank_code', 'note', 'vat_id', 'ir',
-              'logo_filename')
+              'logo_filename', 'region', 'country')
 
     def __init__(
         self, summary, address='', city='', zip_code='', phone='', email='',
         bank_name='', bank_account='', bank_code='', note='', vat_id='', ir='',
-        logo_filename='', vat_note='',
+        logo_filename='', vat_note='', region='', country=''
     ):
         self.summary = summary
         self.address = address
         self.city = city
         self.zip_code = zip_code
+        self.country = country
+        self.region = region
         self.phone = phone
         self.email = email
         self.bank_name = bank_name
@@ -72,7 +76,8 @@ class Address(UnicodeProperty):
         address_line = [
             self.summary,
             self.address,
-            u'%s %s' % (self.zip_code, self.city),
+            u'%s %s - %s' % (self.zip_code, self.city, self.region),
+            self.country
             ]
         if self.vat_id:
             address_line.append(_(u'Vat in: %s') % self.vat_id)
